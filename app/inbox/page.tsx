@@ -173,7 +173,7 @@ export default function InboxPage() {
           <Bell className="size-4 text-muted-foreground" />
           <span className="text-sm font-medium text-foreground">Inbox</span>
           {unreadCount > 0 && (
-            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-destructive px-1.5 text-[10px] font-semibold text-white">
+            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-blue-500 px-1.5 text-[10px] font-semibold text-white">
               {unreadCount}
             </span>
           )}
@@ -217,7 +217,7 @@ export default function InboxPage() {
             >
               {t.label}
               {count > 0 && (
-                <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[9px] font-bold text-white leading-none">
+                <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-blue-500 px-1 text-[9px] font-bold text-white leading-none">
                   {count}
                 </span>
               )}

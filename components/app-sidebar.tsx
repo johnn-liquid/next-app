@@ -298,19 +298,36 @@ function NavItem({
 
 function SidebarSection({
   label,
+  href,
   children,
   collapsed,
 }: {
   label: string
+  href?: string
   children: React.ReactNode
   collapsed?: boolean
 }) {
+  const pathname = usePathname()
   return (
     <div className="flex flex-col gap-0.5">
       {!collapsed && (
-        <p className="mb-0.5 px-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground select-none">
-          {label}
-        </p>
+        href ? (
+          <Link
+            href={href}
+            className={cn(
+              "mb-0.5 px-2 text-[10px] font-semibold uppercase tracking-wider transition-colors select-none",
+              pathname === href
+                ? "text-foreground"
+                : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            {label}
+          </Link>
+        ) : (
+          <p className="mb-0.5 px-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground select-none">
+            {label}
+          </p>
+        )
       )}
       {collapsed && <div className="mx-2 my-1 border-t border-sidebar-border" />}
       {children}
@@ -879,14 +896,14 @@ export function AppSidebar() {
         </div>
 
         {/* CHANNELS */}
-        <SidebarSection label="Channels" collapsed={isCollapsed}>
+        <SidebarSection label="Channels" href="/channels" collapsed={isCollapsed}>
           <ChannelItem name="general" status="online" collapsed={isCollapsed} />
           <ChannelItem name="operations" status="busy" badge={3} collapsed={isCollapsed} />
           <ChannelItem name="liquidez-001" isAI collapsed={isCollapsed} />
         </SidebarSection>
 
         {/* AGENTS */}
-        <SidebarSection label="Agents" collapsed={isCollapsed}>
+        <SidebarSection label="Agents" href="/agents" collapsed={isCollapsed}>
           <AgentItem role="CEO" agentName="Alex" collapsed={isCollapsed} />
           <AgentItem role="CTO" agentName="Maya" collapsed={isCollapsed} />
           <AgentItem role="CFO" agentName="Jordan" collapsed={isCollapsed} />
