@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { usePathname, useSearchParams } from "next/navigation"
 import {
   Bell,
   Check,
@@ -271,7 +271,7 @@ function NavItem({
           <>
             <span className="flex-1 truncate">{label}</span>
             {badge !== undefined && (
-              <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold text-primary-foreground leading-none">
+              <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-blue-500 px-1 text-[10px] font-semibold text-white leading-none">
                 {badge}
               </span>
             )}
@@ -283,7 +283,7 @@ function NavItem({
           </>
         )}
         {collapsed && badge !== undefined && (
-          <span className="absolute right-1.5 top-1 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-primary px-0.5 text-[9px] font-bold text-primary-foreground leading-none">
+          <span className="absolute right-1.5 top-1 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-blue-500 px-0.5 text-[9px] font-bold text-white leading-none">
             {badge}
           </span>
         )}
@@ -338,8 +338,8 @@ function ChannelItem({
   collapsed?: boolean
 }) {
   const pathname = usePathname()
-  const href = `/channels?ch=${name}`
-  const active = pathname === "/channels"
+  const href = `/channels/${name}`
+  const active = pathname === href
 
   const statusColor: Record<OnlineStatus, string> = {
     online: "bg-emerald-400",
@@ -395,7 +395,7 @@ function ChannelItem({
               {name}
             </span>
             {badge !== undefined && (
-              <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold text-primary-foreground leading-none">
+              <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-blue-500 px-1 text-[10px] font-semibold text-white leading-none">
                 {badge}
               </span>
             )}
@@ -427,8 +427,9 @@ function AgentItem({
   collapsed?: boolean
 }) {
   const pathname = usePathname()
+  const searchParams = useSearchParams()
   const href = `/agents?agent=${agentName.toLowerCase()}`
-  const active = pathname === "/agents"
+  const active = pathname === "/agents" && searchParams.get("agent") === agentName.toLowerCase()
 
   return (
     <SidebarTooltip label={`${role} — ${agentName}`} show={!!collapsed}>
@@ -514,7 +515,7 @@ function NotificationsPopover({ collapsed }: { collapsed: boolean }) {
       >
         <Bell className="size-4" />
         {unreadCount > 0 && (
-          <span className="absolute right-0.5 top-0.5 flex h-3 min-w-3 items-center justify-center rounded-full bg-primary px-0.5 text-[8px] font-bold text-primary-foreground leading-none">
+          <span className="absolute right-0.5 top-0.5 flex h-3 min-w-3 items-center justify-center rounded-full bg-blue-500 px-0.5 text-[8px] font-bold text-white leading-none">
             {unreadCount}
           </span>
         )}
@@ -531,7 +532,7 @@ function NotificationsPopover({ collapsed }: { collapsed: boolean }) {
           <div className="flex items-center justify-between border-b border-border px-3 py-2.5">
             <p className="text-sm font-semibold text-popover-foreground">Notificações</p>
             {unreadCount > 0 && (
-              <span className="rounded-full bg-primary/15 px-2 py-0.5 text-[10px] font-medium text-primary">
+              <span className="rounded-full bg-blue-500/15 px-2 py-0.5 text-[10px] font-medium text-blue-500">
                 {unreadCount} novas
               </span>
             )}
