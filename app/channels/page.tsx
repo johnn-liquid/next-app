@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { useSearchParams } from "next/navigation"
 import {
   AlertCircle,
   Bot,
@@ -787,7 +788,22 @@ function ChannelEmptyState() {
 ───────────────────────────────────────────────────────────────── */
 
 export default function ChannelsPage() {
-  const [selectedId, setSelectedId] = React.useState<string | null>("ch-001")
+  const searchParams = useSearchParams()
+  const chParam = searchParams.get("ch")
+
+  const initialId = chParam
+    ? (CHANNELS.find((c) => c.name === chParam)?.id ?? "ch-001")
+    : "ch-001"
+
+  const [selectedId, setSelectedId] = React.useState<string | null>(initialId)
+
+  // Sync when URL param changes (sidebar nav)
+  React.useEffect(() => {
+    if (chParam) {
+      const found = CHANNELS.find((c) => c.name === chParam)
+      if (found) setSelectedId(found.id)
+    }
+  }, [chParam])
 
   const selectedChannel = CHANNELS.find((c) => c.id === selectedId) ?? null
 

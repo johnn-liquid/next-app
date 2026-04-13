@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { useSearchParams } from "next/navigation"
 import {
   Activity,
   Bot,
@@ -868,8 +869,23 @@ function AgentConfigPanel({ agent }: { agent: AgentConfig }) {
 ───────────────────────────────────────────────────────────────── */
 
 export default function AgentsPage() {
-  const [agents, setAgents] = React.useState(AGENTS)
-  const [selectedId, setSelectedId] = React.useState(AGENTS[0].id)
+  const searchParams = useSearchParams()
+  const agentParam = searchParams.get("agent")
+
+  const initialId = agentParam
+    ? (AGENTS.find((a) => a.id === agentParam)?.id ?? AGENTS[0].id)
+    : AGENTS[0].id
+
+  const [agents] = React.useState(AGENTS)
+  const [selectedId, setSelectedId] = React.useState(initialId)
+
+  // Sync when URL param changes (sidebar nav)
+  React.useEffect(() => {
+    if (agentParam) {
+      const found = AGENTS.find((a) => a.id === agentParam)
+      if (found) setSelectedId(found.id)
+    }
+  }, [agentParam])
 
   const selectedAgent = agents.find((a) => a.id === selectedId) ?? agents[0]
 
